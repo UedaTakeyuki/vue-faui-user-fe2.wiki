@@ -43,7 +43,21 @@ Refer to a real implementation on a [sample project](https://github.com/UedaTake
 <a name="myfootnote1">1</a>: Refer [firebase document](https://firebase.google.com/docs/web/setup#add-sdks-initialize) for detail.
 
 
-# 2. Prepare Login component
+# 2. Add a computed to Vue global mixin.
+## 2.1 import ``AccountRoutes``
+At your main.js file on your Vuetify project, import the ``AccountRoutes`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/account`` as follow:
+
+```
+import {AccountRoutes as AccountRoutes} from 'vue-faui-user-fe2/account'
+```
+
+If you're using ``firebase`` CDN, import ``vue-faui-user-fe2/accountCDN`` as follow:
+
+```
+import {AccountRoutesCDN as AccountRoutes} from 'vue-faui-user-fe2/accountCDN'
+```
+
+
 
 V1.1 or later, there is 2 possible way to set up Login component as follows:
 
