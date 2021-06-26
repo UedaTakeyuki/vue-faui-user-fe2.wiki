@@ -57,6 +57,24 @@ If you're using ``firebase`` CDN, import ``vue-faui-user-fe2/accountCDN`` as fol
 import {AccountRoutesCDN as AccountRoutes} from 'vue-faui-user-fe2/accountCDN'
 ```
 
+## 2.2 set global mixin.
+At your main.js file on your Vuetify project, call ``AccountRoutes.init()`` and set the return value to your Vue global mixin as ``computed`` option as follow:
+
+```
+Vue.mixin({
+  computed: AccountRoutes.init()
+})
+```
+
+## 2.3 Available instance properties
+
+With this mixin, the following [instance properties of vue](https://jp.vuejs.org/v2/cookbook/adding-instance-properties.html) get available on your Vue project automatically. No need to call the firebase SDK yourself.
+
+- ``$isLogin``: boolean, the initial value is ``false``, get be ``true`` when user logged in by firebase auth, get be ``false`` when user logged out.
+- ``$isEmailVerified``: boolean, the initial value is ``false``, get be ``true`` when user logged in an account with the verified email address.
+- ``$displayName``: string, the initial value is ``""``, get be the firebase auth display name when user logged in.
+- ``$user_email``: string, the initial value is ``""``, get be the firebase auth user email address when user logged in.
+- ``$user_id``: string, the initial value is ``""``, get be the firebase auth user id when user logged in.
 
 
 V1.1 or later, there is 2 possible way to set up Login component as follows:
