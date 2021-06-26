@@ -1,4 +1,4 @@
-Note: The module on this package, which you should import, **differs** depending on whether you're using firebase from a **CDN** or **npm** or **yarn**.
+**Note**: The module on this package, which you should import, **differs** depending on whether you're using firebase from a **CDN** or **npm** or **yarn**.
 
 # 1. Initialize **firebase** and set it to an instance property
 
