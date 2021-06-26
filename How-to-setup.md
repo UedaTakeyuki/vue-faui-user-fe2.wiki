@@ -1,6 +1,6 @@
 Note: Some of the steps below depending on whether you're using firebase from a CDN or npm or yarn.
 
-# 1. On your ``main.js`` file, initialize **firebase** and set it to an instance property
+# 1. Initialize **firebase** and set it to an instance property
 
 Initialize firebase instance by your **Firebase Config Object**<sup>[1](#myfootnote1)</sup> at the very first of your ``main.js``. Then set it to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) **$firebase** as **Vue.prototype.$firebase**. For example:
 
