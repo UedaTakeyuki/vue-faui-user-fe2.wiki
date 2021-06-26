@@ -68,7 +68,7 @@ Vue.mixin({
 
 ## 2.3 Available instance properties
 
-With this mixin, the following [instance properties of vue](https://jp.vuejs.org/v2/cookbook/adding-instance-properties.html) get available on your Vue project automatically. No need to call the firebase SDK yourself.
+With this mixin, the following [instance properties of vue](https://jp.vuejs.org/v2/cookbook/adding-instance-properties.html) related to the firebase auth ``login status`` get available on your Vue project automatically. 
 
 - ``$isLogin``: boolean, the initial value is ``false``, get be ``true`` when user logged in by firebase auth, get be ``false`` when user logged out.
 - ``$isEmailVerified``: boolean, the initial value is ``false``, get be ``true`` when user logged in an account with the verified email address.
@@ -76,63 +76,8 @@ With this mixin, the following [instance properties of vue](https://jp.vuejs.org
 - ``$user_email``: string, the initial value is ``""``, get be the firebase auth user email address when user logged in.
 - ``$user_id``: string, the initial value is ``""``, get be the firebase auth user id when user logged in.
 
+So you've released from handling firebase SDK yourself to get the ``login status``.
 
-V1.1 or later, there is 2 possible way to set up Login component as follows:
-
-- [Use package internal Login component.](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/How-to-setup-v1.1#21-use-package-internal-login-component)
-- [Use copied Login component.](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/How-to-setup-v1.1#21-use-copied-login-component)
-
-The former is simple to use, the latter is simple of internal structure. So I recommend using the former one and try the latter one in case some trouble.
-
-## 2.1 Use package internal Login component.
-Just one additional required to last section, not only the firebase instance but also the **firebaseui** instance you should set to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) at your ``main.js``. Following is a sample:
-
-### sample main.js
-```vue{13}
-// import firebase
-import firebase from 'firebase'
-
-// *** ADDITION *** import firebaseui
-import * as firebaseui from 'firebaseui'
-
-const firebaseConfig = {
-  apiKey: process.env.VUE_APP_apiKey,
-  authDomain: process.env.VUE_APP_authDomain,
-  databaseURL: process.env.VUE_APP_databaseURL,
-  projectId: process.env.VUE_APP_projectId,
-  storageBucket: process.env.VUE_APP_storageBucket,
-  messagingSenderId: process.env.VUE_APP_messagingSenderId,
-  appId: process.env.VUE_APP_appId,
-};
-
-// initialize firebase
-firebase.initializeApp(firebaseConfig);
-// set firebase to an instance property
-Vue.prototype.$firebase = firebase
-// *** ADDITION *** set firebaseui to an instance property
-Vue.prototype.$firebaseui = firebaseui
-
-new Vue({
-  router,
-  vuetify,
-  render: h => h(App)
-}).$mount('#app')
-```
-
-## 2.2 Use copied Login component.
-
-Due to [technically unresolved issues](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/unresouved-technical-issue), we can't get success to include the following vue components which are required for login authentication into our package.
-
-- Login.vue
-- EmailVerificationRequest.vue
-
-For now, copy them from the following repositories to your application from:
-
-``https://github.com/UedaTakeyuki/vue-faui-user-fe/tree/main/src/components``
-
-As for the destination to the copy, every place is available as long as under ``src`` folder of your application project, for example, under ``src/components``
-
-I recommend using ``svn export`` like [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to copy without any miss. Copy [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to your ``src/components`` and execute this in a convenient way.
 
 # 3. Set Login component on your ``App.vue`` file
 
