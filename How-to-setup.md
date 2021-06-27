@@ -221,7 +221,7 @@ Note, as mentioned in [refs special attribute](https://vuejs.org/v2/api/#ref), `
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
 
 # 4. In case you're using vue-router, expand ``AccountRoutes.routes`` into your ``routes`` array on your router.js file.
-With ``AccountRoutes.routes``, useful **account management pages** will be available on your SPA app with vue-router.
+With ``AccountRoutes.routes``, useful [account management pages](#43-routes-availables) will be available on your SPA app with vue-router.
 
 ## 4.1 import ``AccountRoutes``
 At your **router.js** file on your Vuetify project, import the ``AccountRoutes`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/account`` as follow:
@@ -290,7 +290,7 @@ By this step, the following routes related to account management get available.
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/router.js).
 
 # 5. In case you are using [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) add **Account** menu into Navigation.
-The account settings menu provided by **vue-faui-user-fe** can be merged into [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) by just adding ``AccountRoutes.menuItem`` into **links** data on your ``App.vue`` file as follow:
+The account settings menu provided by **vue-faui-user-fe2** can be merged into [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) by just adding ``AccountRoutes.menuItem`` into **links** data on your ``App.vue`` file as follow:
 
 ### sample App.vue
 ```vue
@@ -298,7 +298,7 @@ The account settings menu provided by **vue-faui-user-fe** can be merged into [v
   <v-app>
     <Navbar titleStr="Demo App" :links="links">
     </Navbar>
-    <Login ref="login"/>
+    <Login/>
     <v-content>
       <router-view></router-view>
     </v-content>
@@ -306,9 +306,13 @@ The account settings menu provided by **vue-faui-user-fe** can be merged into [v
 </template>
 
 <script>
-import {AccountRoutes, PurchaseRoutes, Login} from 'vue-faui-user-fe'
+import {AccountRoutesCDN as AccountRoutes} from 'vue-faui-user-fe2/accountCDN' // If firebase is from CDN
+// import {AccountRoutes as AccountRoutes} from 'vue-faui-user-fe2/account'    // If firebase is from npm or yarn
+import {LoginCDN as Login} from 'vue-faui-user-fe2/loginCDN'                   // If firebase is from CDN
+// import {Login as Login} from 'vue-faui-user-fe2/login'                      // If firebase is from npm or yarn
+
 import {Navbar} from 'vuetify-nav'
-//import Login from '@/components/Login'
+
 export default {
   name: 'App',
   components: { Navbar, Login },
@@ -325,4 +329,5 @@ export default {
 </script>
 ```
 
-Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
+## 6. Example
+Refer to a real [implementation](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample) of the [sample project](https://vue-faui-user-fe-sample.uedasoft.com/).
