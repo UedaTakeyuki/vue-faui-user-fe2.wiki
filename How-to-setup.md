@@ -93,7 +93,7 @@ With ``<Login>`` component, following **Sign Up / Sign In** pop-up and **Email v
 
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-04-03 20.23.10.png" width="30%"/>  <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-04-03 20.20.29.png" width="30%"/>  <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-04-04 11.39.02.png" width="30%"/>
 
-And [global variables about login status](#23-available-instance-properties) mentioned above are available automatically. 
+And [global variables about login status](#23-available-instance-properties) mentioned above will be updated according to the login status automatically. 
 
 ## 3.1 Inport ``Login`` component
 At your App.vue file on your Vuetify project, import the ``Login`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/account`` as follow:
