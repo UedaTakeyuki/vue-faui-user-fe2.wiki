@@ -45,6 +45,13 @@ Refer to a real implementation on a [sample project](https://github.com/UedaTake
 
 
 # 2. Add a computed to Vue global mixin.
+With the following, useful [global variables about login status](#23-available-instance-properties) are available on your project.
+The steps are only required easy 2 action as:
+
+- [import ``AccountRoutes``]()
+- [set global mixin]()
+
+
 ## 2.1 import ``AccountRoutes``
 At your main.js file on your Vuetify project, import the ``AccountRoutes`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/account`` as follow:
 
