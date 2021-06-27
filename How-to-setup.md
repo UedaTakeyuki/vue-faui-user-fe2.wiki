@@ -91,7 +91,6 @@ So you've released from handling firebase SDK yourself to get the ``login status
 # 3. Put ``<Login>`` component on your ``App.vue`` file
 With ``<Login>`` component, following **Sign Up / Sign In** pop-up and **Email verification request** pop-up is appears when not login.
 
-### Sign Up / Sign In
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-04-03 20.23.10.png" width="30%"/>  <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-04-03 20.20.29.png" width="30%"/>  <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-04-04 11.39.02.png" width="30%"/>
 
 And [global variables about login status](#23-available-instance-properties) mentioned above are available automatically. 
