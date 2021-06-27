@@ -220,18 +220,34 @@ Note, as mentioned in [refs special attribute](https://vuejs.org/v2/api/#ref), `
 
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
 
-# 4. On your ``router.js`` file, expand AccountRoutes.routes into your ``routes`` array.
+# 4. In case you're using vue-router, expand ``AccountRoutes.routes`` into your ``routes`` array on your router.js file.
+With ``AccountRoutes.routes``, useful **account management pages** will be available on your SPA app with vue-router.
 
-Import AccountRoutes from ``vue-faui-user-fe`` and export AccountRoutes.routes into your ``routes`` array as following:
+## 4.1 import ``AccountRoutes``
+At your **router.js** file on your Vuetify project, import the ``AccountRoutes`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/account`` as follow:
 
-### sample router.js
+```
+import {AccountRoutes as AccountRoutes} from 'vue-faui-user-fe2/account'
+```
+
+If you're using ``firebase`` CDN, import **CDN suffix version** ``vue-faui-user-fe2/accountCDN`` as follow:
+
+```
+import {AccountRoutesCDN as AccountRoutes} from 'vue-faui-user-fe2/accountCDN'
+```
+
+## 4.2 Expand ``AccountRoutes.routes`` on the ``routes:`` array.
+
+Expand ``AccountRoutes.routes`` on the ``routes:`` array as follow:
+
 ```vue
 import Vue from 'vue'
 import Router from 'vue-router'
 import Home from './views/Home.vue'
 
 // import AccountRoutes
-import { AccountRoutes} from "vue-faui-user-fe"
+import {AccountRoutesCDN as AccountRoutes} from 'vue-faui-user-fe2/accountCDN' // If firebase is from CDN
+// import {AccountRoutes as AccountRoutes} from 'vue-faui-user-fe2/account'    // If firebase is from npm or yarn
 
 Vue.use(Router)
 
@@ -251,6 +267,7 @@ const router =  new Router({
 })
 ```
 
+## 4.3 routes availables
 By this step, the following routes related to account management get available.
 
 - path: '/account', name: 'account', The view for front menu of account
