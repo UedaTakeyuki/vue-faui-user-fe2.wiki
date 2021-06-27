@@ -88,7 +88,8 @@ With this mixin, the following [instance properties of vue](https://jp.vuejs.org
 So you've released from handling firebase SDK yourself to get the ``login status``.
 
 
-# 3. Set Login component on your ``App.vue`` file
+# 3. Put ``<Login>`` component on your ``App.vue`` file
+With ``<Login>`` component, following **Sign Up / Sign In** pop-up and **Email verification request** pop-up is appears if not login, and [global variables about login status](#23-available-instance-properties) mentioned above are available automatically. 
 
 ## 3.1 Inport ``Login`` component
 At your App.vue file on your Vuetify project, import the ``Login`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/account`` as follow:
