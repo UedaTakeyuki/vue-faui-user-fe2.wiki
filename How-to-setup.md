@@ -1,6 +1,7 @@
 **Note**: The module which you should import **differs** depending on whether you're using firebase from a **CDN** or **npm** or **yarn**.
 If you're using ``firebase`` CDN, the appropriate module is with ``CDN`` suffix. I will refer to this difference in the following steps so please pay attention to it, thank you!
 
+
 # 1. Initialize **firebase** and set it to an instance property
 
 Initialize firebase instance by your **Firebase Config Object**<sup>[1](#myfootnote1)</sup> at the very first of your ``main.js``. Then set it to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) **$firebase** as **Vue.prototype.$firebase**. For example:
@@ -48,8 +49,8 @@ Refer to a real implementation on a [sample project](https://github.com/UedaTake
 With the following, useful [global variables about login status](#23-available-instance-properties) are available on your project.
 The steps are only required easy 2 action as:
 
-- [import ``AccountRoutes``]()
-- [set global mixin]()
+- [import ``AccountRoutes``](#21-import-accountroutes)
+- [set global mixin](#22-set-global-mixin)
 
 
 ## 2.1 import ``AccountRoutes``
@@ -59,7 +60,7 @@ At your main.js file on your Vuetify project, import the ``AccountRoutes`` compo
 import {AccountRoutes as AccountRoutes} from 'vue-faui-user-fe2/account'
 ```
 
-If you're using ``firebase`` CDN, import ``vue-faui-user-fe2/accountCDN`` as follow:
+If you're using ``firebase`` CDN, import **CDN suffix version** ``vue-faui-user-fe2/accountCDN`` as follow:
 
 ```
 import {AccountRoutesCDN as AccountRoutes} from 'vue-faui-user-fe2/accountCDN'
@@ -89,9 +90,57 @@ So you've released from handling firebase SDK yourself to get the ``login status
 
 # 3. Set Login component on your ``App.vue`` file
 
-Import ``{AccountRoutes}`` from 'vue-faui-user-fe' and call ``AccountRoutes.init()`` at created timing. Import Login and set ``<Login/>`` avobe the ``<v-content>``
+## 3.1 Inport ``Login`` component
+At your App.vue file on your Vuetify project, import the ``Login`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/account`` as follow:
 
-In Case your Login component is package internal as mentioned in section 2.1, your Login component should be imported from ``vue-faui-user-fe`` as follow:
+```
+import {Login as Login} from 'vue-faui-user-fe2/login'
+```
+
+If you're using ``firebase`` CDN, import **CDN suffix version** ``vue-faui-user-fe2/loginCDN`` as follow:
+
+```
+import {LoginCDN as Login} from 'vue-faui-user-fe2/accountCDN'
+```
+
+## 3.2 Add ``Login`` to export.default as components option
+
+At your App.vue file on your Vuetify project, add ``Login`` as components as follow:
+
+```
+<script>
+import {AccountRoutesCDN as AccountRoutes} from 'vue-faui-user-fe2/accountCDN' // If firebase is from CDN
+// import {AccountRoutes as AccountRoutes} from 'vue-faui-user-fe2/account'    // If firebase is from npm or yarn
+import {LoginCDN as Login} from 'vue-faui-user-fe2/loginCDN'                   // If firebase is from CDN
+// import {Login as Login} from 'vue-faui-user-fe2/login'                      // If firebase is from npm or yarn
+
+export default {
+  components: { Login },
+
+  created(){
+    AccountRoutesCDN.init()
+  }
+};
+</script>
+```
+
+## 3.3 Put ``<Login>`` component on your Application template.
+At your App.vue file on your Vuetify project, put ``<Login>`` on the top of ``<v-main>`` tag as folow:
+
+```
+<template>
+  <v-app>
+    <Navbar titleStr="Demo App" :links="links">
+    </Navbar>
+    <Login ref="login"/>
+    <v-main>
+      <router-view></router-view>
+    </v-main>
+  </v-app>
+</template>
+```
+
+
 
 ### sample APP.vue with package internal Login component
 ```vue
