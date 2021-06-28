@@ -80,76 +80,8 @@ In a hosting environment, for example **Netlify**, you can set these by [Build e
 
 In case you've initialized firebase yourself, shouldn't call this or you get firebase duplication initialization error.
 
-### sample main.js
-```vue{13}
-// import firebase
-import firebase from 'firebase'
-
-const firebaseConfig = {
-  apiKey: process.env.VUE_APP_apiKey,
-  authDomain: process.env.VUE_APP_authDomain,
-  databaseURL: process.env.VUE_APP_databaseURL,
-  projectId: process.env.VUE_APP_projectId,
-  storageBucket: process.env.VUE_APP_storageBucket,
-  messagingSenderId: process.env.VUE_APP_messagingSenderId,
-  appId: process.env.VUE_APP_appId,
-};
-
-// initialize firebase
-firebase.initializeApp(firebaseConfig);
-// set firebase to an instance property
-Vue.prototype.$firebase = firebase
-
-new Vue({
-  router,
-  vuetify,
-  render: h => h(App)
-}).$mount('#app')
-```
-You can pass the values to ``process.env`` by [.env file](https://cli.vuejs.org/guide/mode-and-env.html#environment-variables) on your local environment, or [Netlify Build environment variables](https://docs.netlify.com/configure-builds/environment-variables/?_ga=2.200091182.10426309.1617511562-26118361.1617511562) for example.
-
-The $firebase, which has been initialized, is intended to be used by the components.
-
-Note that initialization of the firebase app can be available only **one time**, second time initialization must be caused an error. So, initialized firebase app should be pathed to components like this manner.
-
-Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/main.js#L33).
-
-<a name="myfootnote1">1</a>: Refer [firebase document](https://firebase.google.com/docs/web/setup#add-sdks-initialize) for detail.
-
-
-# 2. Add a computed to Vue global mixin.
-With the following, useful [global variables about login status](#23-available-instance-properties) are available on your project.
-The steps are only required easy 2 action as:
-
-- [import ``AccountRoutes``](#21-import-accountroutes)
-- [set global mixin](#22-set-global-mixin)
-
-
-## 2.1 import ``AccountRoutes``
-At your main.js file on your Vuetify project, import the ``AccountRoutes`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/account`` as follow:
-
-```
-import {AccountRoutes as AccountRoutes} from 'vue-faui-user-fe2/account'
-```
-
-If you're using ``firebase`` CDN, import **CDN suffix version** ``vue-faui-user-fe2/accountCDN`` as follow:
-
-```
-import {AccountRoutesCDN as AccountRoutes} from 'vue-faui-user-fe2/accountCDN'
-```
-
-## 2.2 set global mixin.
-At your main.js file on your Vuetify project, call ``AccountRoutes.init()`` and set the return value to your Vue global mixin as ``computed`` option as follow:
-
-```
-Vue.mixin({
-  computed: AccountRoutes.init()
-})
-```
-
-## 2.3 Available instance properties
-
-With this mixin, the following [instance properties of vue](https://jp.vuejs.org/v2/cookbook/adding-instance-properties.html) related to the firebase auth ``login status`` get available on your Vue project automatically. 
+### 1.2.2 init()
+This function prepares global mixin indicating login status as follow:
 
 - ``$isLogin``: boolean, the initial value is ``false``, get be ``true`` when user logged in by firebase auth, get be ``false`` when user logged out.
 - ``$isEmailVerified``: boolean, the initial value is ``false``, get be ``true`` when user logged in an account with the verified email address.
@@ -157,17 +89,16 @@ With this mixin, the following [instance properties of vue](https://jp.vuejs.org
 - ``$user_email``: string, the initial value is ``""``, get be the firebase auth user email address when user logged in.
 - ``$user_id``: string, the initial value is ``""``, get be the firebase auth user id when user logged in.
 
-So you've released from handling firebase SDK yourself to get the ``login status``.
+You can refer above valuable in your application.
 
-
-# 3. Put ``<Login>`` component on your ``App.vue`` file
+# 2. Put ``<Login>`` component on your ``App.vue`` file
 With ``<Login>`` component, following **Sign Up / Sign In** pop-up and **Email verification request** pop-up is appears when not login.
 
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-04-03 20.23.10.png" width="30%"/>  <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-04-03 20.20.29.png" width="30%"/>  <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-04-04 11.39.02.png" width="30%"/>
 
 And [global variables about login status](#23-available-instance-properties) mentioned above will be updated according to the login status automatically. 
 
-## 3.1 Inport ``Login`` component
+## 2.1 Inport ``Login`` component
 At your App.vue file on your Vuetify project, import the ``Login`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/account`` as follow:
 
 ```
@@ -180,7 +111,7 @@ If you're using ``firebase`` CDN, import **CDN suffix version** ``vue-faui-user-
 import {LoginCDN as Login} from 'vue-faui-user-fe2/accountCDN'
 ```
 
-## 3.2 Add ``Login`` to export.default as components option
+## 2.2 Add ``Login`` to export.default as components option
 
 At your App.vue file on your Vuetify project, add ``Login`` as components as follow:
 
@@ -201,7 +132,7 @@ export default {
 </script>
 ```
 
-## 3.3 Put ``<Login>`` component on your Application template.
+## 2.3 Put ``<Login>`` component on your Application template.
 At your App.vue file on your Vuetify project, put ``<Login>`` on the top of ``<v-main>`` tag as folow:
 
 ```
@@ -292,10 +223,10 @@ Note, as mentioned in [refs special attribute](https://vuejs.org/v2/api/#ref), `
 
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
 
-# 4. In case you're using vue-router, expand ``AccountRoutes.routes`` into your ``routes`` array on your router.js file.
+# 3. In case you're using vue-router, expand ``AccountRoutes.routes`` into your ``routes`` array on your router.js file.
 With ``AccountRoutes.routes``, useful [account management pages](#43-routes-availables) will be available on your SPA app with vue-router.
 
-## 4.1 import ``AccountRoutes``
+## 3.1 import ``AccountRoutes``
 At your **router.js** file on your Vuetify project, import the ``AccountRoutes`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/account`` as follow:
 
 ```
@@ -308,7 +239,7 @@ If you're using ``firebase`` CDN, import **CDN suffix version** ``vue-faui-user-
 import {AccountRoutesCDN as AccountRoutes} from 'vue-faui-user-fe2/accountCDN'
 ```
 
-## 4.2 Expand ``AccountRoutes.routes`` on the ``routes:`` array.
+## 3.2 Expand ``AccountRoutes.routes`` on the ``routes:`` array.
 
 Expand ``AccountRoutes.routes`` on the ``routes:`` array as follow:
 
@@ -339,7 +270,7 @@ const router =  new Router({
 })
 ```
 
-## 4.3 routes availables
+## 3.3 routes availables
 By this step, the following routes related to account management get available.
 
 - path: '/account', name: 'account', The view for front menu of account
@@ -361,7 +292,7 @@ By this step, the following routes related to account management get available.
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.22.06.png" width="30%">
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/router.js).
 
-# 5. In case you are using [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) add **Account** menu into Navigation.
+# 4. In case you are using [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) add **Account** menu into Navigation.
 The account settings menu provided by **vue-faui-user-fe2** can be merged into [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) by just adding ``AccountRoutes.menuItem`` into **links** data on your ``App.vue`` file as follow:
 
 ### sample App.vue
@@ -401,5 +332,5 @@ export default {
 </script>
 ```
 
-## 6. Example
+## 5. Example
 Refer to a real [implementation](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample) of the [sample project](https://vue-faui-user-fe-sample.uedasoft.com/).
