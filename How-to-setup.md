@@ -1,7 +1,7 @@
 # Document for the latest version.
 - [V1.1](https://github.com/UedaTakeyuki/vue-faui-user-fe2/wiki/How-to-setup-v1.1)
 
-## How to update from v1.0
+## How to update from v1.0 to v1.1
 No need for any updating due to backward compatibility has remained.
 
 # Document for the older version.
