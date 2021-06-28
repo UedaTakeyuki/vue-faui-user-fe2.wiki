@@ -2,9 +2,68 @@
 If you're using ``firebase`` CDN, the appropriate module is with ``CDN`` suffix. I will refer to this difference in the following steps so please pay attention to it, thank you!
 
 
-# 1. Initialize **firebase** and set it to an instance property
+# 1. Initialization
+Initialize **firebase** and this package at the ``main.js`` on your Vue project.
 
-Initialize firebase instance by your **Firebase Config Object**<sup>[1](#myfootnote1)</sup> at the very first of your ``main.js``. Then set it to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) **$firebase** as **Vue.prototype.$firebase**. For example:
+## 1.1 import ``initialize``
+At your main.js file on your Vuetify project, import the ``initialize`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/initialize`` as follow:
+
+```
+import initialize from 'vue-faui-user-fe2/initialize'
+```
+
+If you're using ``firebase`` from CDN, import **CDN suffix version** ``vue-faui-user-fe2/initialize`` as follow:
+
+```
+import initialize from 'vue-faui-user-fe2/initializeCDN'
+```
+
+## 1.2 call functions for initialization
+Call following 2 functions:
+
+- fbinit(): This function initialize ``firebase`` instance
+- init(): This function prepare global variables indicate the login status
+
+A typical example of your main.js might be as follows:
+```
+import Vue from 'vue'
+import App from './App.vue'
+import router from './router'
+import vuetify from './plugins/vuetify';
+
+import initialize from 'vue-faui-user-fe2/initializeCDN'
+
+Vue.config.productionTip = false
+
+initialize.fbinit()
+
+Vue.mixin({
+  computed: initialize.init()
+})
+
+new Vue({
+  router,
+  vuetify,
+  render: h => h(App)
+}).$mount('#app')
+``` 
+
+### 1.2.1 fbinit()
+This function read your application's **Firebase Config Object**<sup>[1](#myfootnote1)</sup> from a set of **environment variables** and initialize firebase instance with it.
+
+The set of environment variables used by this function is as follows:
+
+```
+```
+
+In a local environment, you can set these by [vue's ``.env.loca`` file](https://cli.vuejs.org/guide/mode-and-env.html#environment-variables) as follows:
+
+```
+```
+
+In a hosting environment, for example, **Netlify**, you can set these by [Build environment variables](https://docs.netlify.com/configure-builds/environment-variables/) as follows:
+
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-06-28.23.00.39.png?raw=true" />
 
 
 
