@@ -54,18 +54,31 @@ This function read your application's **Firebase Config Object**<sup>[1](#myfoot
 The set of environment variables used by this function is as follows:
 
 ```
+VUE_APP_apiKey=AIzaSyDyI8iMCe8R3rb3TACrab1XwQ_cG1UnObE
+VUE_APP_authDomain=vue-faui-user-fe.firebaseapp.com
+VUE_APP_databaseURL=
+VUE_APP_projectId=vue-faui-user-fe
+VUE_APP_storageBucket=vue-faui-user-fe.appspot.com
+VUE_APP_messagingSenderId=1006020446206
+VUE_APP_appId=1:1006020446206:web:fb17014018c82777a622af
 ```
 
 In a local environment, you can set these by [vue's ``.env.loca`` file](https://cli.vuejs.org/guide/mode-and-env.html#environment-variables) as follows:
 
 ```
+VUE_APP_apiKey: apiKey
+VUE_APP_authDomain: authDomain
+VUE_APP_projectId: projectId
+VUE_APP_storageBucket: storageBucket
+VUE_APP_messagingSenderId: messagingSenderId
+VUE_APP_appId: appId
 ```
 
-In a hosting environment, for example, **Netlify**, you can set these by [Build environment variables](https://docs.netlify.com/configure-builds/environment-variables/) as follows:
+In a hosting environment, for example **Netlify**, you can set these by [Build environment variables](https://docs.netlify.com/configure-builds/environment-variables/) as follows:
 
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-06-28.23.00.39.png?raw=true" />
 
-
+In case you've initialized firebase yourself, shouldn't call this or you get firebase duplication initialization error.
 
 ### sample main.js
 ```vue{13}
