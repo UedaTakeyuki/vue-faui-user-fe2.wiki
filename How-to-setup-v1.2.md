@@ -5,7 +5,87 @@ If you're using ``firebase`` CDN, the appropriate module is with ``CDN`` suffix.
 # 1. Initialization
 Initialize **firebase** and this package at the ``main.js`` on your Vue project.
 
-## 1.1 import ``initialize``
+## 1.1 fbinit
+### 1.1.1 what is fbinit?
+The fbinit module of this package initialize the **firebase** instance in accordance with the **Firebase Config Object**<sup>[1](#myfootnote1)</sup> of your firebase project.
+
+### 1.1.2 How the Firebase Config Object is read by fbinit?
+The fbinit module read your Firebase Config Object from following ``VUE_APP_`` prefixed environmental variables as follows:
+
+```
+VUE_APP_apiKey: apiKey
+VUE_APP_authDomain: authDomain
+VUE_APP_projectId: projectId
+VUE_APP_storageBucket: storageBucket
+VUE_APP_messagingSenderId: messagingSenderId
+VUE_APP_appId: appId
+```
+
+### 1.1.3 How can I set these environment variables?
+In a local environment, you can set these by [vue's ``.env.loca`` file](https://cli.vuejs.org/guide/mode-and-env.html#environment-variables) as follows:
+
+```
+VUE_APP_apiKey=AIzaSyDyI8iMCe8R3rb3TACrab1XwQ_cG1UnObE
+VUE_APP_authDomain=vue-faui-user-fe.firebaseapp.com
+VUE_APP_databaseURL=
+VUE_APP_projectId=vue-faui-user-fe
+VUE_APP_storageBucket=vue-faui-user-fe.appspot.com
+VUE_APP_messagingSenderId=1006020446206
+VUE_APP_appId=1:1006020446206:web:fb17014018c82777a622af
+```
+
+In a hosting environment, for example **Netlify**, you can set these by [Build environment variables](https://docs.netlify.com/configure-builds/environment-variables/) as follows:
+
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-06-28.23.00.39.png?raw=true" />
+
+### 1.1.4 I've already initialized firebase in myself, even still I should use fbinit in this package?
+No, you shouldn't call this or you get firebase duplication initialization error.
+
+### 1.1.5 How to use fbinit?
+
+At your ``main.js`` in your Vue project, import appropriate module in accordance how does your ``firebase`` module is installed in your project. 
+
+If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/initialize`` as follow:
+
+```
+import fbinit from 'vue-faui-user-fe2/fbinit.js'
+```
+
+If you're using ``firebase`` from CDN, import **CDN suffix version** ``vue-faui-user-fe2/initialize`` as follow:
+
+```
+import fbinit from 'vue-faui-user-fe2/fbinitCDN'
+```
+
+Then, call it as follows:
+
+```
+fbinit.fbinit()
+```
+
+A typical implementation of ``main.js`` might be as follow:
+
+```
+/* eslint-disable no-console */
+import Vue from 'vue'
+import App from './App.vue'
+import router from './router'
+import vuetify from './plugins/vuetify'
+import fbinit from 'vue-faui-user-fe2/fbinitCDN'
+
+Vue.config.productionTip = false
+
+fbinit.fbinit()
+
+new Vue({
+  router,
+  vuetify,
+  render: h => h(App)
+}).$mount('#app')
+```
+
+
+
 At your main.js file on your Vuetify project, import the ``initialize`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/initialize`` as follow:
 
 ```
