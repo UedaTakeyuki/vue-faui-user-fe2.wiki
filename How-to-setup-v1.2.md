@@ -84,84 +84,12 @@ new Vue({
 }).$mount('#app')
 ```
 
+## 1.2 accountinit
+### 1.2.1 what is accountinit?
+The accountinit module initialize **Login account related gloval variables**.
 
-
-At your main.js file on your Vuetify project, import the ``initialize`` component of this package. If you're using ``firebase`` as installed with ``npm`` or ``yarn``, import ``vue-faui-user-fe2/initialize`` as follow:
-
-```
-import initialize from 'vue-faui-user-fe2/initialize'
-```
-
-If you're using ``firebase`` from CDN, import **CDN suffix version** ``vue-faui-user-fe2/initialize`` as follow:
-
-```
-import initialize from 'vue-faui-user-fe2/initializeCDN'
-```
-
-## 1.2 call functions for initialization
-Call following 2 functions:
-
-- fbinit(): This function initialize ``firebase`` instance
-- init(): This function prepare global variables indicate the login status
-
-A typical example of your main.js might be as follows:
-```
-import Vue from 'vue'
-import App from './App.vue'
-import router from './router'
-import vuetify from './plugins/vuetify';
-
-import initialize from 'vue-faui-user-fe2/initializeCDN'
-
-Vue.config.productionTip = false
-
-initialize.fbinit()
-
-Vue.mixin({
-  computed: initialize.init()
-})
-
-new Vue({
-  router,
-  vuetify,
-  render: h => h(App)
-}).$mount('#app')
-``` 
-
-### 1.2.1 fbinit()
-This function read your application's **Firebase Config Object**<sup>[1](#myfootnote1)</sup> from a set of **environment variables** and initialize firebase instance with it.
-
-The set of environment variables used by this function is as follows:
-
-```
-VUE_APP_apiKey=AIzaSyDyI8iMCe8R3rb3TACrab1XwQ_cG1UnObE
-VUE_APP_authDomain=vue-faui-user-fe.firebaseapp.com
-VUE_APP_databaseURL=
-VUE_APP_projectId=vue-faui-user-fe
-VUE_APP_storageBucket=vue-faui-user-fe.appspot.com
-VUE_APP_messagingSenderId=1006020446206
-VUE_APP_appId=1:1006020446206:web:fb17014018c82777a622af
-```
-
-In a local environment, you can set these by [vue's ``.env.loca`` file](https://cli.vuejs.org/guide/mode-and-env.html#environment-variables) as follows:
-
-```
-VUE_APP_apiKey: apiKey
-VUE_APP_authDomain: authDomain
-VUE_APP_projectId: projectId
-VUE_APP_storageBucket: storageBucket
-VUE_APP_messagingSenderId: messagingSenderId
-VUE_APP_appId: appId
-```
-
-In a hosting environment, for example **Netlify**, you can set these by [Build environment variables](https://docs.netlify.com/configure-builds/environment-variables/) as follows:
-
-<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe2/blob/main/img/ss.2021-06-28.23.00.39.png?raw=true" />
-
-In case you've initialized firebase yourself, shouldn't call this or you get firebase duplication initialization error.
-
-### 1.2.2 init()
-This function prepares global mixin indicating login status as follow:
+### 1.2.2 Which variables get available?
+Following variables get available in your application
 
 - ``$isLogin``: boolean, the initial value is ``false``, get be ``true`` when user logged in by firebase auth, get be ``false`` when user logged out.
 - ``$isEmailVerified``: boolean, the initial value is ``false``, get be ``true`` when user logged in an account with the verified email address.
@@ -169,7 +97,48 @@ This function prepares global mixin indicating login status as follow:
 - ``$user_email``: string, the initial value is ``""``, get be the firebase auth user email address when user logged in.
 - ``$user_id``: string, the initial value is ``""``, get be the firebase auth user id when user logged in.
 
-You can refer above valuable in your application.
+
+### 1.2.3 How can I use accountinit?
+
+At your ``main.js`` in your Vue project, import ``initialize`` module from ``vue-faui-user-fe2/initialize`` as follow: 
+
+```
+import initialize from 'vue-faui-user-fe2/initialize'
+```
+
+Then, call initialize.accountinit() and mix-in return value as computed as follows:
+
+```
+Vue.mixin({
+  computed: initialize.accountinit()
+})
+```
+
+A typical implementation of ``main.js`` might be as follow:
+
+```
+/* eslint-disable no-console */
+import Vue from 'vue'
+import App from './App.vue'
+import router from './router'
+import vuetify from './plugins/vuetify'
+import fbinit from 'vue-faui-user-fe2/fbinitCDN'
+import initialize from 'vue-faui-user-fe2/initialize'
+
+Vue.config.productionTip = false
+
+fbinit.fbinit()
+
+Vue.mixin({
+  computed: initialize.accountinit()
+})
+
+new Vue({
+  router,
+  vuetify,
+  render: h => h(App)
+}).$mount('#app')
+```
 
 # 2. Put ``<Login>`` component on your ``App.vue`` file
 With ``<Login>`` component, following **Sign Up / Sign In** pop-up and **Email verification request** pop-up is appears when not login.
