@@ -157,7 +157,7 @@ import {Login as Login} from 'vue-faui-user-fe2/login'
 If you're using ``firebase`` CDN, import **CDN suffix version** ``vue-faui-user-fe2/loginCDN`` as follow:
 
 ```
-import {LoginCDN as Login} from 'vue-faui-user-fe2/accountCDN'
+import {LoginCDN as Login} from 'vue-faui-user-fe2/loginCDN'
 ```
 
 ## 2.2 Add ``Login`` to export.default as components option
