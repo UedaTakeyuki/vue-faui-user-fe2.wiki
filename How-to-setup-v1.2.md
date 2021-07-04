@@ -174,9 +174,11 @@ import {LoginCDN as Login} from 'vue-faui-user-fe2/loginCDN'                   /
 export default {
   components: { Login },
 
+/*
   created(){
     AccountRoutesCDN.init()
   }
+*/
 };
 </script>
 ```
