@@ -218,9 +218,11 @@ import {AccountRoutes, Login} from 'vue-faui-user-fe'
 export default {
   name: 'App',
   components: {Login},
+/*
   created(){
     AccountRoutes.init()
   }
+*/
 };
 </script>
 ```
