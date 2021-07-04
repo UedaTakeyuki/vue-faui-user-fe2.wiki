@@ -245,9 +245,11 @@ import Login from '@/components/Login'
 export default {
   name: 'App',
   components: {Login},
+/*
   created(){
     AccountRoutes.init()
   }
+*/
 };
 </script>
 ```
