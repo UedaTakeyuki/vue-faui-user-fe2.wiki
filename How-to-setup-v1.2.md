@@ -391,7 +391,7 @@ For using CDN, you should add ``<script>`` tags of these components on ``public/
 </html>
 ```
 
-Note that for now, you should use ``firebase version 8.x`` instead of the latest ``9.x`` because I can't find the correct way to use firebase 9.x by CDN. If you know the way, I would appreciate it if you could let me know it as issue report of this project.
+Note that for now, you should use ``firebase version 8.x`` instead of the latest ``9.x`` because I can't find the correct way to use firebase 9.x by CDN. If you know the way, I would appreciate it if you could let me know it as [issue report](https://github.com/UedaTakeyuki/vue-faui-user-fe2/issues), thx!
 
 ## 4.2 Add ``externals`` of these components in ``vue.config.js``
 You should prepare a configuration that those components are not to be included in the bundle. The configuration is ``config.externals`` object on the ``vue.config.js`` file as follows:
