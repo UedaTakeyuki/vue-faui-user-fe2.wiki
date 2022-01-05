@@ -347,7 +347,14 @@ By this step, the following routes related to account management get available.
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.22.06.png" width="30%">
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/router.js).
 
-# 4. In case you are using [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) add **Account** menu into Navigation.
+# 4. Additional steps required for using CDN
+When using npm components like **firebase**, **vue**, **vuetify** from CDN, following steps are additionally required.
+
+## 4.1 Add ``<script>`` to download components in ``public/index.html``
+
+## 4.2 Add ``externals`` of these components in ``vue.config.js``
+
+# 5. In case you are using [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) add **Account** menu into Navigation.
 The account settings menu provided by **vue-faui-user-fe2** can be merged into [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) by just adding ``AccountRoutes.menuItem`` into **links** data on your ``App.vue`` file as follow:
 
 ### sample App.vue
@@ -387,5 +394,5 @@ export default {
 </script>
 ```
 
-## 5. Example
+## 6. Example
 Refer to a real [implementation](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample) of the [sample project](https://vue-faui-user-fe-sample.uedasoft.com/).
