@@ -353,6 +353,45 @@ When using npm components like **firebase**, **vue**, **vuetify** from CDN, foll
 ## 4.1 Add ``<script>`` to download components in ``public/index.html``
 
 ## 4.2 Add ``externals`` of these components in ``vue.config.js``
+You should prepare a configuration that those components are not to be included in the bundle. The configuration is ``config.externals`` object on the ``vue.config.js`` file as follows:
+
+```
+module.exports = {
+  transpileDependencies: [
+    'vuetify'
+  ],
+  chainWebpack: (config) => {
+    // https://qiita.com/uturned0/items/5fdf2d92548274fe56e3
+    // https://rinoguchi.net/2020/05/vue-firebase-reduce-bundle-size.html
+    // https://stackoverflow.com/questions/66179210/how-to-externalize-a-lib-with-vue-cli
+      config.externals({
+//        firebase: 'firebase',
+        'firebase/auth': 'firebase',
+        firebaseui: 'firebaseui',
+        vue: 'Vue',
+        vuetify: 'Vuetify',
+        'vuetify/lib': 'Vuetify',
+      })
+  }
+}
+``` 
+
+Without the configuration mentioned above, you will get following error:
+
+```
+ INFO  Starting development server...
+98% after emitting CopyPlugin
+
+ ERROR  Failed to compile with 3 errors                                                19:10:02
+
+This dependency was not found:
+
+* firebase in ./node_modules/vue-faui-user-fe2/fbinitCDN.js, ./node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/babel-loader/lib!./node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/vue-loader/lib??vue-loader-options!./node_modules/vue-faui-user-fe2/src/components.cdn/Login.vue?vue&type=script&lang=js& and 1 other
+
+To install it, you can run: npm install --save firebase
+```
+
+Contrary to the error message above, instead of installing the firebase, you need to set the configuration of excluding the firebase from the bundle mentioned above.
 
 # 5. In case you are using [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) add **Account** menu into Navigation.
 The account settings menu provided by **vue-faui-user-fe2** can be merged into [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) by just adding ``AccountRoutes.menuItem`` into **links** data on your ``App.vue`` file as follow:
