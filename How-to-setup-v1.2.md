@@ -474,5 +474,21 @@ export default {
 </script>
 ```
 
-## 6. Example
+## 6. How to get an idToken of firebase auth.
+Import firebase and get idToken by ``getIdToken()``.
+
+### 6.1 Import firebase
+The correct way to import Firebase depends on where you got it.  
+
+- From npm:
+
+
+- From CDN:
+Import as follows:
+
+```
+import * as firebase from 'firebase'
+```
+
+## 7. Example
 Refer to a real [implementation](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample) of the [sample project](https://vue-faui-user-fe-sample.uedasoft.com/).
