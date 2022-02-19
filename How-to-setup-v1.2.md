@@ -475,15 +475,52 @@ export default {
 ```
 
 ## 6. How to get an idToken of firebase auth.
-1. Import ``IdToken`` and mixin into your vue component. Then call ``getIdToken()`` function.  
+Import ``IdToken`` and mixin into your vue component. Then call ``getIdToken()`` function. In case you use firebase **with npm or yarn**, you should import ``IdToken`` from ``vue-faui-user-fe2/src/mixins/`` as follous:
+
+```
+import {IdToken as IdToken} from 'vue-faui-user-fe2/src/mixins/IdToken
+```
+
+Instead, in case you use firebase **on CDN**, you should import ``IdToken`` from ``vue-faui-user-fe2/src/mixins.cdn/`` as follous:
+
+```
+import IdTokenCDN from 'vue-faui-user-fe2/src/mixins.cdn/IdToken'
+```
+
+Then, mixin into you vue app and call getIdToken().  
+
+For example:
+
+```
+<script>
+//import * as firebase from 'firebase'
+import IdToken from 'vue-faui-user-fe2/src/mixins.cdn/IdToken'
+//import {IdToken as IdToken} from 'vue-faui-user-fe2/src/mixins/IdToken'
+
+export default {
+  data: () => ({
+    devices: ""
+  }),
+  mixins: [IdToken],
+  methods: {
+    getDevices: async function(){
+      var idToken = await this.getIdToken()
+      const url="https://kerokerohouse.kaerusoft.com/getmyflogs/"+idToken
+      const res = await fetch(url)
+      if (res.status == 200) {
+        console.log("result", await res.json())
+      }
+    },
+  },
+}
+</script>
+```
 
 
- 
-
-### 6.3 another way:
+### 6.2 another way:
 Import firebase and get idToken by ``getIdToken()``.
 
-#### 6.3.1 Import firebase
+#### 6.2.1 Import firebase
 The correct way to import Firebase depends on where you got it.  
 
 In case you've got it from the npm or yarn, import as follows:
@@ -497,7 +534,9 @@ In case you've got it from the CDN, import as follows:
 import * as firebase from 'firebase'
 ```
 
-#### 6.3.2 Get idToken by ``getIdToken()``
+
+
+#### 6.2.2 Get idToken by ``getIdToken()``
 
 Refer following sample code.
 ```
