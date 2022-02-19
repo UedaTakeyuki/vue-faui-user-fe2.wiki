@@ -475,9 +475,15 @@ export default {
 ```
 
 ## 6. How to get an idToken of firebase auth.
+1. Import ``IdToken`` and mixin into your vue component. Then call ``getIdToken()`` function.  
+
+
+ 
+
+### 6.3 another way:
 Import firebase and get idToken by ``getIdToken()``.
 
-### 6.1 Import firebase
+#### 6.3.1 Import firebase
 The correct way to import Firebase depends on where you got it.  
 
 In case you've got it from the npm or yarn, import as follows:
@@ -491,7 +497,7 @@ In case you've got it from the CDN, import as follows:
 import * as firebase from 'firebase'
 ```
 
-### 6.2 Get idToken by ``getIdToken()``
+#### 6.3.2 Get idToken by ``getIdToken()``
 
 Refer following sample code.
 ```
