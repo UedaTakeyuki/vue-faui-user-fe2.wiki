@@ -254,7 +254,7 @@ export default {
 </script>
 ```
 
-After ``AccountRoutes.init()`` will be called, the following variables get available in the component.
+After ``initialize.accountinit()`` mixined on the file main.js, the following variables get available in the component.
 
 - $isLogin: boolean, the initial value is ``false``, get be ``true`` when user logged in by firebase auth, get be ``false`` when user logged out.
 - $isEmailVerified: boolean, the initial value is ``false``, get be ``true`` when user logged in an account with the verified email address.
